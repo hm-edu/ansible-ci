@@ -1,4 +1,19 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>hm-edu/renovate-config:container"]
+  "extends": ["github>hm-edu/renovate-config:container"],
+  "ansible-galaxy": {
+    "enabled": false
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Ansible collections from git, pinned to the commit of a release tag (tag in the trailing comment)",
+      "managerFilePatterns": ["/^requirements\\.yml$/"],
+      "matchStrings": [
+        "name: https://github\\.com/(?<depName>\\S+?)\\.git\\s+type: git\\s+version: (?<currentDigest>[a-f0-9]{40}) # (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "github-tags",
+      "autoReplaceStringTemplate": "name: https://github.com/{{{depName}}}.git\n    type: git\n    version: {{{newDigest}}} # {{{newValue}}}"
+    }
+  ]
 }

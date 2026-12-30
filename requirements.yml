@@ -1,0 +1,9 @@
+---
+# Collections are installed from the upstream git repositories, not from
+# galaxy.ansible.com. Each one is pinned to the commit of its release tag;
+# the tag is in the trailing comment.
+collections:
+  # prometheus.prometheus
+  - name: https://github.com/prometheus-community/ansible.git
+    type: git
+    version: 8b22dd9046a6983262cba0aac629d31ac7ffab40 # 0.31.0
